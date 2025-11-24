@@ -39,7 +39,16 @@
       "top": -53.65,
       "left": 105.6,
       "attrs": { "value": "1000" }
-    }
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot1",
+      "top": -206.2,
+      "left": 143,
+      "attrs": { "travelLength": "30" }
+    },
+    { "type": "wokwi-vcc", "id": "vcc1", "top": -258.44, "left": 28.8, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd2", "top": -240, "left": 373.8, "attrs": {} }
   ],
   "connections": [
     [ "esp:TX0", "$serialMonitor:RX", "", [] ],
@@ -54,9 +63,12 @@
     [ "btn2:1.r", "esp:18", "green", [ "v0" ] ],
     [ "esp:D18", "btn2:1.r", "green", [ "h0" ] ],
     [ "r1:1", "led1:A", "green", [ "v0" ] ],
-    [ "esp:D34", "btn3:1.r", "green", [ "h0" ] ],
     [ "r1:2", "esp:D5", "green", [ "v0" ] ],
-    [ "led1:C", "esp:GND.1", "green", [ "v0" ] ]
+    [ "led1:C", "esp:GND.1", "green", [ "v0" ] ],
+    [ "pot1:VCC", "vcc1:VCC", "red", [ "h0" ] ],
+    [ "btn3:1.r", "esp:D19", "green", [ "v0" ] ],
+    [ "pot1:SIG", "esp:D34", "green", [ "h0" ] ],
+    [ "pot1:GND", "gnd2:GND", "black", [ "v0" ] ]
   ],
   "dependencies": {}
 }
